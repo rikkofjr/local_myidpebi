@@ -1,6 +1,6 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
-require_once(__DIR__ . '/lib.php');
+require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../lib.php');
 
 global $DB, $USER, $PAGE, $OUTPUT;
 
@@ -14,7 +14,7 @@ if (!is_siteadmin() && !$is_manager) {
 }
 
 // 2. Setup Halaman Moodle
-$url = new moodle_url('/local/myidpebi/admin_panel.php');
+$url = new moodle_url('/local/myidpebi/admin/panel.php');
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_title('Admin: Panel Kontrol IDP');
@@ -67,7 +67,7 @@ echo '<hr class="mb-4">';
 echo '<div class="row">';
 
 // 📌 CARD 1: MONITORING & OVERRIDE RESET
-$monitor_url = new moodle_url('/local/myidpebi/admin_monitor.php');
+$monitor_url = new moodle_url('/local/myidpebi/admin/monitor.php');
 echo '  <div class="col-md-4 mb-4">';
 echo '      <div class="card h-100 shadow-sm border-dark">';
 echo '          <div class="card-body d-flex flex-column">';
@@ -79,7 +79,7 @@ echo '      </div>';
 echo '  </div>';
 
 // 📌 CARD 2: KELOLA PERTANYAAN KUESIONER (Dinamis Baru)
-$questions_url = new moodle_url('/local/myidpebi/admin_questions.php');
+$questions_url = new moodle_url('/local/myidpebi/admin/questions.php');
 echo '  <div class="col-md-4 mb-4">';
 echo '      <div class="card h-100 shadow-sm border-dark">';
 echo '          <div class="card-body d-flex flex-column">';
@@ -108,7 +108,7 @@ echo '      </div>';
 echo '  </div>';
 
 // 📌 CARD 4: CONFIGURATION LEARNING ACTIVITY
-$learning_activity_url = new moodle_url('/local/myidpebi/admin_learning_activity.php');
+$learning_activity_url = new moodle_url('/local/myidpebi/admin/learning_activity.php');
 echo '  <div class="col-md-4 mb-4">';
 echo '      <div class="card h-100 shadow-sm border-dark">';
 echo '          <div class="card-body d-flex flex-column">';

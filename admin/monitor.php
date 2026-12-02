@@ -1,6 +1,6 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
-require_once(__DIR__ . '/lib.php');
+require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../lib.php');
 
 global $DB, $USER, $PAGE, $OUTPUT;
 
@@ -8,7 +8,9 @@ global $DB, $USER, $PAGE, $OUTPUT;
 require_login();
 $context = context_system::instance();
 
-if (!is_siteadmin() && !has_capability('local/myidpebi:reset_idp', $context)) {
+$can_reset_idp = has_capability('local/myidpebi:reset_idp', $context);
+$can_manage_idp = has_capability('local/myidpebi:manageidp', $context);
+if (!is_siteadmin() && !$can_reset_idp && !$can_manage_idp) {
     throw new moodle_exception('nopermissiontoaccesspage', 'error');
 }
 
@@ -24,7 +26,7 @@ $date_to       = optional_param('date_to', '', PARAM_TEXT);
 // TANGKAP PARAMETER DOWNLOAD
 $download      = optional_param('download', '', PARAM_ALPHA);
 
-$url = new moodle_url('/local/myidpebi/admin_monitor.php');
+$url = new moodle_url('/local/myidpebi/admin/monitor.php');
 if ($search) $url->param('search', $search);
 if ($status_filter !== -1) $url->param('status_filter', $status_filter);
 if ($org_filter) $url->param('org_filter', $org_filter);
@@ -37,7 +39,7 @@ $PAGE->set_title('Admin: Monitoring Global IDP');
 $PAGE->set_heading('Panel Kontrol Administrator IDP');
 
 // --- NAVIGASI BREADCRUMB ---
-$PAGE->navbar->add('Admin Panel', new moodle_url('/local/myidpebi/admin_panel.php'));
+$PAGE->navbar->add('Admin Panel', new moodle_url('/local/myidpebi/admin/panel.php'));
 $PAGE->navbar->add('Monitoring IDP', $url);
 
 // 3. MEMBACA KONFIGURASI ADAPTIF ORGANISASI
@@ -121,6 +123,10 @@ $sql_select = "SELECT i.*, u.username as nik, u.firstname, u.lastname,
 
 // 6. 🟢 PROSES EKSPOR EXCEL (HTML TABLE FORMAT)
 if (!empty($download)) {
+    if (!$can_reset_idp) {
+        throw new moodle_exception('nopermissiontoaccesspage', 'error');
+    }
+
     $all_records = $DB->get_records_sql($sql_select, $params);
     $filename = 'Monitoring_IDP_' . date('Ymd_His') . '.xls';
 
@@ -183,7 +189,7 @@ echo $OUTPUT->header();
 echo '<div class="container">';
 echo '  <div class="row justify-content-end border-0 shadow-sm rounded-lg p-3 mb-4 bg-light">';
 echo '      <div class="col-md-3 text-right">';
-echo '          <a href="/local/myidpebi/admin_panel.php" class="btn btn-dark mb-2"><i class="fa fa-dashboard"></i> Panel Utama</a>';
+echo '          <a href="/local/myidpebi/admin/panel.php" class="btn btn-dark mb-2"><i class="fa fa-dashboard"></i> Panel Utama</a>';
 echo '      </div>';
 echo '  </div>';
 echo '</div>';
@@ -215,7 +221,7 @@ echo '          <input type="date" name="date_to" class="form-control" title="Sa
 echo '      </div>';
 
 echo '      <button type="submit" class="btn btn-primary mb-2 mr-1"><i class="fa fa-search"></i> Filter</button>';
-echo '      <a href="/local/myidpebi/admin_monitor.php" class="btn btn-secondary mb-2">Reset</a>';
+echo '      <a href="/local/myidpebi/admin/monitor.php" class="btn btn-secondary mb-2">Reset</a>';
 echo '  </div>';
 echo '</form>';
 echo '</div></div>';
@@ -223,12 +229,14 @@ echo '</div></div>';
 // 🟢 BARIS KHUSUS TOMBOL DOWNLOAD (TERPISAH & BERSIH)
 $download_xls_url = new moodle_url($PAGE->url, ['download' => 'excel']);
 
-echo '<div class="card bg-white mb-3 shadow-sm border-left-primary"><div class="card-body py-2 d-flex justify-content-between align-items-center">';
-echo '  <div><i class="fa fa-download text-success mr-2"></i><strong>Ekspor Laporan:</strong> Mengunduh data lengkap sesuai filter aktif saat ini.</div>';
-echo '  <div>';
-echo '      <a href="'.$download_xls_url.'" class="btn btn-success btn-sm text-white"><i class="fa fa-file-excel-o"></i> Download Excel (.xls)</a>';
-echo '  </div>';
-echo '</div></div>';
+if ($can_reset_idp) {
+    echo '<div class="card bg-white mb-3 shadow-sm border-left-primary"><div class="card-body py-2 d-flex justify-content-between align-items-center">';
+    echo '  <div><i class="fa fa-download text-success mr-2"></i><strong>Ekspor Laporan:</strong> Mengunduh data lengkap sesuai filter aktif saat ini.</div>';
+    echo '  <div>';
+    echo '      <a href="'.$download_xls_url.'" class="btn btn-success btn-sm text-white"><i class="fa fa-file-excel-o"></i> Download Excel (.xls)</a>';
+    echo '  </div>';
+    echo '</div></div>';
+}
 
 // --- TABLE DATA VIEW (WEB UI) ---
 echo '<div class="card shadow-sm"><div class="card-body p-0">';
@@ -243,7 +251,8 @@ if (!empty($records)) {
     foreach ($records as $idp) {
         $status_info = local_myidpebi_get_status_info($idp->status);
         $view_url = new moodle_url('/local/myidpebi/view_details.php', ['id' => $idp->id]);
-        $edit_url = new moodle_url('/local/myidpebi/admin_edit_idp.php', ['id' => $idp->id]);
+        $edit_url = new moodle_url('/local/myidpebi/admin/edit_idp.php', ['id' => $idp->id]);
+        $reassign_url = new moodle_url('/local/myidpebi/admin/edit_atasanidp.php', ['id' => $idp->id]);
         $lock_icon = ($idp->status == 2 || $idp->status == 3) ? ' <i class="fa fa-lock text-muted" title="Data Terkunci"></i>' : '';
 
         echo '<tr>';
@@ -258,8 +267,15 @@ if (!empty($records)) {
         echo "  <td>" . number_format($idp->skor_efektivitas, 2) . "</td>";
         echo "  <td>" . number_format($idp->skor_atasan, 2) . "</td>";
         echo "  <td class='text-center'>";
-        echo "      <a href='{$view_url}' class='btn btn-sm btn-info mr-1' title='Lihat Rincian'><i class='fa fa-eye'></i></a>";
-        echo "      <a href='{$edit_url}' class='btn btn-sm btn-danger' title='Reset Emergency'><i class='fa fa-refresh'></i></a>";
+        if ($can_reset_idp || (int)$USER->id === (int)$idp->atasan_id) {
+            echo "  <a href='{$view_url}' class='btn btn-sm btn-info mr-1' title='Lihat Rincian'><i class='fa fa-eye'></i></a>";
+        }
+        if ($can_manage_idp) {
+            echo "  <a href='{$reassign_url}' class='btn btn-sm btn-warning mr-1' title='Ganti Atasan/Pembimbing'><i class='fa fa-user-plus'></i></a>";
+        }
+        if ($can_reset_idp) {
+            echo "  <a href='{$edit_url}' class='btn btn-sm btn-danger' title='Reset Emergency'><i class='fa fa-refresh'></i></a>";
+        }
         echo "  </td>";
         echo '</tr>';
     }

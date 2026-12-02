@@ -1,6 +1,6 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
-require_once(__DIR__ . '/lib.php');
+require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../lib.php');
 
 global $DB, $USER, $PAGE, $OUTPUT;
 
@@ -12,7 +12,7 @@ if (!is_siteadmin() && !has_capability('moodle/site:viewreports', $context)) {
 }
 
 // 2. Inisialisasi Halaman
-$url = new moodle_url('/local/myidpebi/admin_dashboard.php');
+$url = new moodle_url('/local/myidpebi/admin/dashboard.php');
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_title('Admin: Dashboard Admin IDP');

@@ -540,7 +540,7 @@ if ($is_pembimbing || $is_atasan_langsung) {
 // =========================================================================
 if ($can_reset) {
     echo '<div class="mt-4 p-3 border-top bg-light rounded">';
-    $reset_page_url = new moodle_url('/local/myidpebi/admin_edit_idp.php', ['id' => $idp_id]);
+    $reset_page_url = new moodle_url('/local/myidpebi/admin/admin_edit_idp.php', ['id' => $idp_id]);
     
     if ($idp->status == 2) {
         echo '<div class="alert alert-secondary d-flex flex-column flex-md-row justify-content-between align-items-md-center shadow-sm mb-0" role="alert">';

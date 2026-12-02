@@ -1,6 +1,6 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
-require_once(__DIR__ . '/lib.php');
+require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../lib.php');
 
 global $DB, $USER, $PAGE, $OUTPUT;
 
@@ -19,7 +19,7 @@ $id     = optional_param('id', 0, PARAM_INT);
 $type   = optional_param('type', 'karyawan', PARAM_ALPHA); // karyawan atau atasan
 
 // 3. Setup Halaman Moodle
-$url = new moodle_url('/local/myidpebi/admin_questions.php', ['type' => $type]);
+$url = new moodle_url('/local/myidpebi/admin/questions.php', ['type' => $type]);
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_title('Admin: Kelola Pertanyaan Kuesioner IDP');
@@ -76,7 +76,7 @@ if ($action === 'delete' && $id > 0 && confirm_sesskey()) {
 // =========================================================================
 
 // --- NAVIGASI BREADCRUMB ---
-$PAGE->navbar->add('Admin Panel', new moodle_url('/local/myidpebi/admin_panel.php'));
+$PAGE->navbar->add('Admin Panel', new moodle_url('/local/myidpebi/admin/panel.php'));
 $PAGE->navbar->add('Learning Activity');
 
 echo $OUTPUT->header();

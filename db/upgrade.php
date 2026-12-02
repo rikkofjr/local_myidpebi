@@ -176,5 +176,8 @@ function xmldb_local_myidpebi_upgrade($oldversion) {
 
         upgrade_plugin_savepoint(true, 2026103000, 'local', 'myidpebi');
     }
+    if ($oldversion < 2026120100) {
+        upgrade_plugin_savepoint(true, 2026120100, 'local', 'myidpebi');
+    }
     return true;
 }

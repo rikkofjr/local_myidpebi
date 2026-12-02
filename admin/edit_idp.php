@@ -1,6 +1,6 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
-require_once(__DIR__ . '/lib.php');
+require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../lib.php');
 
 global $DB, $USER, $PAGE, $OUTPUT;
 
@@ -19,7 +19,7 @@ $idp = $DB->get_record('local_myidpebi', ['id' => $idp_id], '*', MUST_EXIST);
 $karyawan = $DB->get_record('user', ['id' => $idp->userid], 'id, firstname, lastname, username, email', MUST_EXIST);
 
 // 3. Setup Halaman Moodle
-$url = new moodle_url('/local/myidpebi/admin_edit_idp.php', ['id' => $idp_id]);
+$url = new moodle_url('/local/myidpebi/admin/edit_idp.php', ['id' => $idp_id]);
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_title('Admin: Dashboard Kendali IDP : '.$idp->nama_idp.' '.$karyawan->firstname.'');
@@ -78,7 +78,7 @@ if (optional_param('action', '', PARAM_ALPHA) === 'confirmreset' && confirm_sess
     ]);
     $event->trigger();
 
-    $monitor_url = new moodle_url('/local/myidpebi/admin_monitor.php');
+    $monitor_url = new moodle_url('/local/myidpebi/admin/monitor.php');
     redirect($monitor_url, 'Dokumen IDP ' . s($idp->nama_idp) . ' berhasil di-reset ke status Draft.', null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
@@ -87,7 +87,7 @@ echo $OUTPUT->header();
 echo '<div class="container mt-4">';
 
 // Tombol Kembali
-$back_url = new moodle_url('/local/myidpebi/admin_monitor.php');
+$back_url = new moodle_url('/local/myidpebi/admin/monitor.php');
 echo '<a href="' . $back_url . '" class="btn btn-secondary mb-3"><i class="fa fa-arrow-left"></i> Kembali ke Monitoring</a>';
 
 echo '<div class="row">';

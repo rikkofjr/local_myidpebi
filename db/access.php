@@ -17,4 +17,10 @@ $capabilities = [
             'user' => CAP_PREVENT,
         ],
     ],
+
+    'local/myidpebi:manageidp' => [
+        'riskbitmask' => RISK_CONFIG | RISK_PERSONAL,
+        'captype' => 'write',
+        'contextlevel' => CONTEXT_SYSTEM,
+    ],
 ];

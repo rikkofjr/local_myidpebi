@@ -1,6 +1,6 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
-require_once(__DIR__ . '/lib.php');
+require_once(__DIR__ . '/../../../config.php');
+require_once(__DIR__ . '/../lib.php');
 
 global $DB, $PAGE, $OUTPUT, $USER;
 
@@ -16,7 +16,7 @@ $action = optional_param('action', 'list', PARAM_ALPHA);
 $id     = optional_param('id', 0, PARAM_INT);
 
 // 3. Konfigurasi Navigasi & Halaman Moodle
-$baseurl = new moodle_url('/local/myidpebi/admin_learning_activity.php');
+$baseurl = new moodle_url('/local/myidpebi/admin/learning_activity.php');
 $PAGE->set_url($baseurl);
 $PAGE->set_context($context);
 $PAGE->set_title('Admin: Manajemen Aturan JP Aktifitas Pembelajaran');
@@ -58,7 +58,7 @@ if ($action == 'delete' && $id > 0 && confirm_sesskey()) {
     redirect($baseurl, 'Aktifitas Pembelajaran berhasil dihapus.', null, \core\output\notification::NOTIFY_SUCCESS);
 }
 // --- NAVIGASI BREADCRUMB ---
-$PAGE->navbar->add('Admin Panel', new moodle_url('/local/myidpebi/admin_panel.php'));
+$PAGE->navbar->add('Admin Panel', new moodle_url('/local/myidpebi/admin/panel.php'));
 $PAGE->navbar->add('Learning Activity');
 
 // Memulai Output Tampilan
