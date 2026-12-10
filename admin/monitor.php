@@ -271,7 +271,7 @@ if (!empty($records)) {
             echo "  <a href='{$view_url}' class='btn btn-sm btn-info mr-1' title='Lihat Rincian'><i class='fa fa-eye'></i></a>";
         }
         if ($can_manage_idp) {
-            echo "  <a href='{$reassign_url}' class='btn btn-sm btn-warning mr-1' title='Ganti Atasan/Pembimbing'><i class='fa fa-user-plus'></i></a>";
+            echo "  <a href='{$reassign_url}' class='btn btn-sm btn-warning mr-1' title='Ganti Atasan/Pembimbing'><i class='fa fa-user-gear'></i></a>";
         }
         if ($can_reset_idp) {
             echo "  <a href='{$edit_url}' class='btn btn-sm btn-danger' title='Reset Emergency'><i class='fa fa-refresh'></i></a>";

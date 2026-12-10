@@ -45,7 +45,7 @@ if ($can_manage_idp) {
 }
 // Tombol ke halaman terpisah add_idp.php
 echo '<div class="mb-2 mr-2"><a href="add_idp.php" class="btn btn-primary btn-block"><i class="fa fa-plus"></i> Buat Ajukan IDP Baru</a></div>';
-echo '<a href="manage.php" class="btn btn-outline-primary">Halaman Approval</a></div>';
+echo '<a href="manage.php" class="btn btn-outline-secondary">Halaman Approval</a></div>';
 
 // --- 3. TABEL DAFTAR IDP ---
 echo $OUTPUT->heading('Daftar IDP Saya', 3);
